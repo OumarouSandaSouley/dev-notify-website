@@ -7,7 +7,7 @@ import { createServer } from "vite";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
-const baseUrl = "https://devnotify.site";
+const baseUrl = "https://www.devnotify.site";
 const htmlTemplate = await readFile(path.join(dist, "index.html"), "utf8");
 const manifest = JSON.parse(await readFile(path.join(dist, ".vite", "manifest.json"), "utf8"));
 

@@ -26,7 +26,7 @@ their content without running client-side JavaScript.
 2. Keep the project Root Directory at the repository root.
 3. Vercel detects Vite. Use `npm run build` as the build command and `dist` as the output directory.
 4. Connect the `main` branch for production deployments. Pull requests receive preview deployments.
-5. Add `devnotify.site` under the project’s **Settings → Domains**. Configure the DNS records shown by Vercel at the domain registrar, then wait for Vercel to verify the domain and provision TLS.
+5. Add `www.devnotify.site` under the project’s **Settings → Domains** and set it as the production domain. Add `devnotify.site` as a redirect domain if desired. Configure the DNS records shown by Vercel at the domain registrar, then wait for Vercel to verify the domain and provision TLS.
 
 DNS values are intentionally not hard-coded here; Vercel provides the exact records required for this project and domain.
 

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://devnotify.site/sitemap.xml
+Sitemap: https://www.devnotify.site/sitemap.xml
