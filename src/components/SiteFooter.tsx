@@ -7,7 +7,7 @@ const footerLinks = [
     label: "Releases",
   },
   {
-    href: "https://github.com/OumarouSandaSouley/Dev-Notify/tree/main/docs",
+    href: "/docs",
     label: "Documentation",
   },
 ];

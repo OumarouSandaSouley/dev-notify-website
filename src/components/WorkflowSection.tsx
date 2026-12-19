@@ -144,7 +144,7 @@ export default function WorkflowSection() {
           ))}
 
           <a
-            href="https://github.com/OumarouSandaSouley/Dev-Notify/tree/main/docs"
+            href="/docs/command-wrapping"
             className="group mt-8 inline-flex items-center gap-2 self-start text-[15px] font-medium text-paper transition hover:text-lavender-bright"
           >
             Explore the workflow

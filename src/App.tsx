@@ -5,12 +5,17 @@ import SignalsSection from "./components/SignalsSection";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import WorkflowSection from "./components/WorkflowSection";
-// import './App.css'
+import DocsPage from "./components/DocsPage";
 
 export default function App() {
+  if (window.location.pathname.startsWith("/docs")) return <DocsPage />;
+
   return (
-    <>
-      <a className="skip-link" href="#main">
+    <div className="overflow-x-clip">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-paper focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-lavender"
+      >
         Skip to content
       </a>
       <SiteHeader />
@@ -20,8 +25,8 @@ export default function App() {
         <SignalsSection />
         <DesktopCompanionSection />
         <InstallSection />
-        <SiteFooter />
       </main>
-    </>
+      <SiteFooter />
+    </div>
   );
 }

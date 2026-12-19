@@ -6,7 +6,7 @@ const links = [
   { href: "#workflow", label: "How it works" },
   { href: "#developers", label: "For developers" },
   {
-    href: "https://github.com/OumarouSandaSouley/Dev-Notify/tree/main/docs",
+    href: "/docs",
     label: "Docs",
   },
 ];
