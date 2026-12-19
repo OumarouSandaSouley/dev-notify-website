@@ -21,7 +21,7 @@ const tools: { name: string; Icon: IconType }[] = [
 
 const usualCommands = ["cargo test", "npm run build", "docker build ."];
 
-const SETUP_COMMAND = "devnotify setup";
+const SETUP_COMMAND = "devnotify init";
 
 const btnBase =
   "inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender";
