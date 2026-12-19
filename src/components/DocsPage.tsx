@@ -5,15 +5,17 @@ import { docGroups, docs } from "../docsContent";
 const githubDocs =
   "https://github.com/OumarouSandaSouley/Dev-Notify/tree/main/docs";
 const getSlug = () =>
-  window.location.pathname.replace(/^\/docs\/?/, "").split("/")[0];
+  typeof window === "undefined"
+    ? ""
+    : window.location.pathname.replace(/^\/docs\/?/, "").split("/")[0];
 const sectionId = (title: string) =>
   `section-${title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")}`;
 
-export default function DocsPage() {
-  const [slug, setSlug] = useState(getSlug);
+export default function DocsPage({ initialSlug }: { initialSlug?: string }) {
+  const [slug, setSlug] = useState(initialSlug ?? getSlug);
   const doc = docs.find((item) => item.slug === slug);
   const pageSections =
     doc?.sections ?? docGroups.map((group) => ({ heading: group }));

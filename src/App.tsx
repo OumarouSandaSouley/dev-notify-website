@@ -7,8 +7,13 @@ import SiteHeader from "./components/SiteHeader";
 import WorkflowSection from "./components/WorkflowSection";
 import DocsPage from "./components/DocsPage";
 
-export default function App() {
-  if (window.location.pathname.startsWith("/docs")) return <DocsPage />;
+export default function App({
+  initialPath = typeof window === "undefined" ? "/" : window.location.pathname,
+}: { initialPath?: string }) {
+  if (initialPath.startsWith("/docs")) {
+    const initialSlug = initialPath.replace(/^\/docs\/?/, "").split("/")[0];
+    return <DocsPage initialSlug={initialSlug} />;
+  }
 
   return (
     <div className="overflow-x-clip">

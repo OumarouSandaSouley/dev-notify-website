@@ -15,7 +15,10 @@ npm run dev
 
 Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-Create a production build with `npm run build`; Vite writes it to `dist/`.
+Create a production build with `npm run build`; Vite writes it to `dist/` and
+pre-renders the landing page and documentation routes with route-specific
+metadata. Documentation pages are emitted as static HTML so crawlers can read
+their content without running client-side JavaScript.
 
 ## Deploy with Vercel
 
@@ -32,6 +35,6 @@ DNS values are intentionally not hard-coded here; Vercel provides the exact reco
 - `src/components/` contains the page sections and reusable install cards.
 - `src/App.css` contains the visual system and responsive layouts.
 - `src/assets/mascot.png` is the mascot asset from the desktop application.
-- `public/` contains the favicon, robots file and sitemap.
-
-The integrated documentation pages will be added under this site as part of OUM-34.
+- `public/` contains the favicon and robots file; the build generates sitemap
+  entries for every documentation page.
+- `scripts/prerender.mjs` generates static HTML and SEO metadata for site routes.
