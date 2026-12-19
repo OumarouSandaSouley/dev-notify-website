@@ -7,11 +7,5 @@
       "destination": "https://devnotify.site/:path*",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
   ]
 }
