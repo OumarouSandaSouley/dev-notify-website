@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# DevNotify website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The DevNotify landing page is a React + TypeScript application built with Vite.
+It uses the desktop app mascot and a dark, minimal design with a lavender accent
+sampled from the app icon.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use a Node.js version supported by the Vite dependency, then run:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the local URL printed by Vite (usually `http://localhost:5173`).
+
+Create a production build with `npm run build`; Vite writes it to `dist/`.
+
+## Deploy with Vercel
+
+1. Import this `devnotify-website` repository into Vercel.
+2. Keep the project Root Directory at the repository root.
+3. Vercel detects Vite. Use `npm run build` as the build command and `dist` as the output directory.
+4. Connect the `main` branch for production deployments. Pull requests receive preview deployments.
+5. Add `devnotify.site` under the project’s **Settings → Domains**. Configure the DNS records shown by Vercel at the domain registrar, then wait for Vercel to verify the domain and provision TLS.
+
+DNS values are intentionally not hard-coded here; Vercel provides the exact records required for this project and domain.
+
+## Structure
+
+- `src/components/` contains the page sections and reusable install cards.
+- `src/App.css` contains the visual system and responsive layouts.
+- `src/assets/mascot.png` is the mascot asset from the desktop application.
+- `public/` contains the favicon, robots file and sitemap.
+
+The integrated documentation pages will be added under this site as part of OUM-34.
